@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <!-- html lang="en" means the whole file will be in the same lanuage english. Every bit of code goes inside this tag 🤔 -->
+  <head>
+    <!-- Self closing tag. <meta charset="utf-8" /> is to let the webpage how to interpret the characters in the document 👌 -->
+    <meta charset="utf-8" />
+    <meta name="viewpoint" content="width=device-width, inital-scale=1" />
+    <!-- title is whats in the http bar at the top of the webpage. The name of webpage -->
+    <title>Keyboard Navigation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-line" href="#main">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+      <div class="container header-row">
+        <a class="brand" href="#" aria-label="Homepage">KBNavDemo</a>
+
+        <!-- Toolbar demonstrates roving tabindex ↔️(left/right arrow navigation) -->
+        <div
+          class="toolbar"
+          role="toolbar"
+          aria-label="Formatting toolbar"
+          data-roving="toolbar"
+        >
+          <button class="tool" data-tool="bold" aria-pressed="false">B</button>
+          <button class="tool" data-tool="italic" aria-pressed="false">
+            I
+          </button>
+          <button class="tool" data-tool="underline" aria-pressed="false">
+            U
+          </button>
+          <button class="tool" data-tool="strike" aria-pressed="false">
+            S
+          </button>
+        </div>
+
+        <nav
+          class="main-nav"
+          role="navigation"
+          aria-label="Primary"
+          id="primary-nav"
+        >
+          <ul role="menubar" class="menubar" aria-label="Main menu">
+            <li role="none">
+              <button role="menuitem" class="menuitem"></button>Home
+            </li>
+            <li role="none">
+              <button role="menuitem" class="menuitem"></button>Products
+            </li>
+            <li role="none">
+              <button role="menuitem" class="menuitem"></button>About
+            </li>
+            <li role="none">
+              <button role="menuitem" class="menuitem"></button>Contact
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container" role="main" tabindex="-1">
+      <section class="intro">
+        <h1>Keyboard Navigation Patterns</h1>
+        <p class="lead">
+          This demo focuses on keyboard-first interactions: roving tabindex,
+          arrow-key navigation, grid traversal, and shortcut keys.
+        </p>
+        <p class="hint">
+          Try: Tab to the toolbar then use Left/Right, open the grid and
+          navigate with Arrow keys, press "/" to focus search.
+        </p>
+      </section>
+
+      <!-- Search with a keyboard shortcut ("/") -->
+       <section class="search">
+        <label for="site-search">Search</label>
+        <input id="site-search" type="search" class="input" aria-label="Site search" placeholder="Press / to focus">
+
+       </section>
+    </main>
+  </body>
+</html>
