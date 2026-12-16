@@ -104,3 +104,163 @@ html {
   margin: 0;
   padding: 0;
 }
+
+.menuitem {
+  background: transparent;
+  border: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menuitem:focus-visible {
+  outline: 2px solid var(--focus);
+  box-shadow: 0 0 0 04px color-mix(in srgb, var(--focus) 12%, transparent);
+}
+
+/* visual helpers */
+.lead {
+  color: var(--muted);
+}
+
+.hint {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.input {
+  padding: 5rem 0.65rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
+}
+
+/* tabs */
+.tabs {
+  display: inline-flex;
+  gap: 4rem;
+}
+
+.tabs [role="tab"] {
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: transparent;
+}
+
+.tabs [role="tab"] [aria-selected="true"] {
+  background: var(--primary);
+  color: white;
+}
+
+/* grid & cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax (12rem, 1fr));
+  gap: 1rem;
+  margin-top: 0.8rem;
+}
+
+.card {
+  background: var(--surface);
+  padding: 1rem;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px var(--shawdow);
+  transition:
+    transform var(--motion-fast) ease,
+    box-shadow var(--motion-fast ease);
+  transform: translateZ(0);
+}
+
+.card:focus {
+  outline: none;
+}
+
+.card:focus-visible {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 18%, transparent);
+}
+
+/* listbox */
+.listbox-wrapper {
+  margin-top: 0.5rem;
+}
+
+[listbox] {
+}
+
+/* modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+
+.modal [aria-hidden="false"] {
+  display: flex;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.modal-panel {
+  position: relative;
+  background: var(--bg);
+  padding: 1rem;
+  border-radius: 10px;
+  min-width: 280px;
+  max-width: 90%;
+  box-shadow: 0 22px 60px rgba(2, 6, 23, 0.3);
+  transform: translateY(12px);
+  transition: transform var(--motion-fast) ease;
+  opacity: 0;
+}
+
+.modal [aria-hidden="false"] .modal-panel {
+  opacity: 1;
+  transform: none;
+}
+
+/* visually-hidden live */
+.visuall-hidden-live {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* focus-visible baseline (keep visible for keyboard users) */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 12%, transparent);
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.card {
+  transform: none !important;
+  box-shadow: none !important;
+}
