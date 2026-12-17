@@ -103,6 +103,18 @@ function initRoving(container, options = {}) {
 }
 
 /* initialize toolbars and tabs (horizontal roving) */
+const editor = $("#editor");
+const tools = document.querySelectorAll(".tool");
+tools.forEach((button) => {
+  button.addEventListener("click", () => {
+    const command = button.dataset.tool;
+    console.log(command);
+    const formatCommand = command === "strike" ? "strikeThrough" : command;
+    console.log(formatCommand);
+    document.execCommand(formatCommand, false, null);
+  });
+});
+
 $$("[data-roving]").forEach((node) => {
   const type = node.getAttribute("data-roving");
   if (type === "toolbar") {
