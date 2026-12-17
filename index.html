@@ -1,23 +1,19 @@
 <!doctype html>
 <html lang="en">
-  <!-- html lang="en" means the whole file will be in the same lanuage english. Every bit of code goes inside this tag 🤔 -->
   <head>
-    <!-- Self closing tag. <meta charset="utf-8" /> is to let the webpage how to interpret the characters in the document 👌 -->
     <meta charset="utf-8" />
-    <meta name="viewpoint" content="width=device-width, inital-scale=1" />
-    <!-- title is whats in the http bar at the top of the webpage. The name of webpage -->
-    <title>Keyboard Navigation</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Keyboard Navigation Demo — A11y Patterns</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-
   <body>
-    <a class="skip-line" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="site-header" role="banner">
       <div class="container header-row">
         <a class="brand" href="#" aria-label="Homepage">KBNavDemo</a>
 
-        <!-- Toolbar demonstrates roving tabindex ↔️(left/right arrow navigation) -->
+        <!-- Toolbar demonstrates roving tabindex (left/right arrow navigation) -->
         <div
           class="toolbar"
           role="toolbar"
@@ -44,16 +40,16 @@
         >
           <ul role="menubar" class="menubar" aria-label="Main menu">
             <li role="none">
-              <button role="menuitem" class="menuitem"></button>Home
+              <button role="menuitem" class="menuitem">Home</button>
             </li>
             <li role="none">
-              <button role="menuitem" class="menuitem"></button>Products
+              <button role="menuitem" class="menuitem">Products</button>
             </li>
             <li role="none">
-              <button role="menuitem" class="menuitem"></button>About
+              <button role="menuitem" class="menuitem">About</button>
             </li>
             <li role="none">
-              <button role="menuitem" class="menuitem"></button>Contact
+              <button role="menuitem" class="menuitem">Contact</button>
             </li>
           </ul>
         </nav>
@@ -114,7 +110,7 @@
             role="tab"
             aria-selected="false"
             aria-controls="tab-panel-3"
-            id="t-1"
+            id="t-3"
           >
             Grid
           </button>
@@ -145,27 +141,22 @@
             <h3>Card 1</h3>
             <p>Item A</p>
           </article>
-
           <article class="card" role="gridcell" tabindex="-1">
             <h3>Card 2</h3>
             <p>Item B</p>
           </article>
-
           <article class="card" role="gridcell" tabindex="-1">
             <h3>Card 3</h3>
             <p>Item C</p>
           </article>
-
           <article class="card" role="gridcell" tabindex="-1">
             <h3>Card 4</h3>
             <p>Item D</p>
           </article>
-
           <article class="card" role="gridcell" tabindex="-1">
             <h3>Card 5</h3>
             <p>Item E</p>
           </article>
-
           <article class="card" role="gridcell" tabindex="-1">
             <h3>Card 6</h3>
             <p>Item F</p>
@@ -179,7 +170,7 @@
 
       <!-- Listbox example: Up/Down and typeahead -->
       <section aria-labelledby="listbox-heading" class="component">
-        <h2 id="listbox">Listbox (Up/Down, Typeahead)</h2>
+        <h2 id="listbox-heading">Listbox (Up/Down, Typeahead)</h2>
         <div class="listbox-wrapper" role="application">
           <label for="fruit-list" class="sr-only">Choose a fruit</label>
           <ul
@@ -191,13 +182,9 @@
             data-listbox
           >
             <li role="option" id="opt-apple" tabindex="-1">Apple</li>
-
             <li role="option" id="opt-banana" tabindex="-1">Banana</li>
-
             <li role="option" id="opt-cherry" tabindex="-1">Cherry</li>
-
             <li role="option" id="opt-date" tabindex="-1">Date</li>
-
             <li role="option" id="opt-elderberry" tabindex="-1">Elderberry</li>
           </ul>
         </div>
@@ -205,8 +192,8 @@
 
       <!-- Modal to show focus-trap interaction -->
       <section class="component">
-        <h2>Model with focus trap</h2>
-        <button class="btn" id="open-model" data-modal-target="#demo-modal">
+        <h2>Modal with focus trap</h2>
+        <button class="btn" id="open-modal" data-modal-target="#demo-modal">
           Open Modal
         </button>
       </section>
@@ -223,26 +210,26 @@
       tabindex="-1"
     >
       <div class="modal-overlay" data-dismiss-modal></div>
-      <div class="model-panel" role="document">
-        <header class="model-header">
+      <div class="modal-panel" role="document">
+        <header class="modal-header">
           <h3 id="modal-title">Example Modal</h3>
           <button class="icon-btn" data-dismiss-modal aria-label="Close">
-            ✖️
+            ✖
           </button>
         </header>
-        <div class="modal-header">
+        <div class="modal-body">
           <p>
-            Modal content - focus is trapped while open. Press Escape to close.
+            Modal content — focus is trapped while open. Press Escape to close.
           </p>
           <a href="#">A link</a>
-
           <button class="btn" data-dismiss-modal>Close</button>
         </div>
       </div>
     </div>
+
     <div
       id="live"
-      class="visuallt-hidden-live"
+      class="visually-hidden-live"
       aria-live="polite"
       role="status"
     ></div>
@@ -250,11 +237,12 @@
     <footer class="site-footer">
       <div class="container">
         <small
-          >Keyboard Navigation Demo - built to demonstrate roving tabindex and
+          >Keyboard Navigation Demo — built to demonstrate roving tabindex and
           arrow key navigation.</small
         >
       </div>
     </footer>
-    <!-- <script> ADD AFTER FILE IS COMPLETE</script> -->
+
+    <script src="script.js"></script>
   </body>
 </html>
